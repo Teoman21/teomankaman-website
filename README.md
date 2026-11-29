@@ -19,7 +19,6 @@ Personal academic website of Teoman Kaman, built with [Astro](https://astro.buil
 - [Drafts](#drafts)
 - [Deployment](#deployment)
 - [Switching to the custom domain](#switching-to-the-custom-domain)
-- [Placeholder checklist](#placeholder-checklist)
 
 ## Run it locally
 
@@ -63,16 +62,15 @@ npm run format:check  # verify formatting (no changes)
 
 ## Editing your details
 
-| What                                        | Where                                                                                |
-| ------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Name, tagline, meta description             | `src/config.ts` → `SITE`                                                             |
-| GitHub / Scholar / LinkedIn / email         | `src/config.ts` → `LINKS` (empty string hides a link)                                |
-| Home page bio paragraphs                    | `src/pages/index.astro`                                                              |
-| Profile photo                               | replace `src/assets/profile.jpg` (square, ~800px), update its `alt` in `index.astro` |
-| Social sharing image (Open Graph / Twitter) | replace `src/assets/og-default.jpg` (1200×630)                                       |
-| CV                                          | replace `public/cv.pdf`                                                              |
-| Favicon                                     | `public/favicon.svg`, `public/favicon-32x32.png`, `public/apple-touch-icon.png`      |
-| Colors and fonts                            | `src/styles/global.css` (tokens at the top)                                          |
+| What                                        | Where                                                                           |
+| ------------------------------------------- | ------------------------------------------------------------------------------- |
+| Name, tagline, meta description             | `src/config.ts` → `SITE`                                                        |
+| GitHub / Scholar / LinkedIn / email         | `src/config.ts` → `LINKS` (empty string hides a link)                           |
+| Home page bio paragraphs                    | `src/pages/index.astro`                                                         |
+| Social sharing image (Open Graph / Twitter) | replace `src/assets/og-default.jpg` (1200×630)                                  |
+| CV                                          | replace `public/cv.pdf`                                                         |
+| Favicon                                     | `public/favicon.svg`, `public/favicon-32x32.png`, `public/apple-touch-icon.png` |
+| Colors and fonts                            | `src/styles/global.css` (tokens at the top)                                     |
 
 ## Adding content
 
@@ -240,7 +238,7 @@ Every content type accepts `draft: true` in its frontmatter:
 - `npm run dev`: drafts are visible, marked with a yellow **Draft** label.
 - `npm run build` (and therefore the deployed site, RSS feed and sitemap): drafts are excluded entirely.
 
-See `src/content/blog/draft-example.md` for an example. Remove the `draft` line or set it to `false` to publish.
+Remove the `draft` line or set it to `false` to publish.
 
 ## Deployment
 
@@ -264,17 +262,6 @@ When `teomankaman.com` is ready:
    - `www`: `CNAME` → `teoman21.github.io`
 4. **GitHub**: Settings → Pages → Custom domain → `teomankaman.com` → Save. Once the certificate is issued, tick **Enforce HTTPS**. It's also worth verifying the domain under your account's Settings → Pages → Verified domains to prevent takeovers.
 5. Commit and push. GitHub then redirects the old `teoman21.github.io/teomankaman-website` address to the custom domain.
-
-## Placeholder checklist
-
-Everything below is placeholder content to replace or delete:
-
-- [ ] `src/config.ts`: Scholar URL, LinkedIn URL, email
-- [ ] `src/pages/index.astro`: bio text (written from your notes), profile photo `alt`
-- [ ] `src/assets/profile.jpg`: your photo
-- [ ] `public/cv.pdf`: your CV
-- [ ] `src/content/**`: every file whose title starts with "Placeholder" (search for `PLACEHOLDER`)
-- [ ] `public/favicon.svg` and PNG favicons, `src/assets/og-default.jpg` (optional)
 
 ## Upgrading Astro
 

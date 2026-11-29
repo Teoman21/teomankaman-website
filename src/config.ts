@@ -21,14 +21,12 @@ export const SITE = {
 /**
  * Profile links shown on the home page (and in the footer).
  * Set a value to an empty string to hide that link.
- *
- * TODO: replace the placeholder Scholar, LinkedIn and email values.
  */
 export const LINKS = {
   github: 'https://github.com/Teoman21',
-  scholar: 'https://scholar.google.com/citations?user=YOUR_SCHOLAR_ID',
-  linkedin: 'https://www.linkedin.com/in/YOUR_LINKEDIN_HANDLE/',
-  email: 'you@example.com',
+  scholar: '',
+  linkedin: '',
+  email: '',
 } as const;
 
 /** Header navigation. Paths are relative to the site root (base is added automatically). */

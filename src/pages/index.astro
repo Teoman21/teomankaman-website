@@ -1,5 +1,4 @@
 ---
-import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PublicationItem from '../components/PublicationItem.astro';
 import ProjectCard from '../components/ProjectCard.astro';
@@ -7,8 +6,6 @@ import PostList from '../components/PostList.astro';
 import { LINKS, SITE } from '../config';
 import { byDateDesc, getPublished } from '../lib/content';
 import { url } from '../lib/url';
-// Replace src/assets/profile.jpg with your photo (square works best).
-import profilePhoto from '../assets/profile.jpg';
 
 const publications = (await getPublished('publications'))
   .filter((p) => p.data.featured)
@@ -61,17 +58,6 @@ const profileLinks = [
         ))}
       </ul>
     </div>
-    <Picture
-      class="portrait-img"
-      pictureAttributes={{ class: 'portrait' }}
-      src={profilePhoto}
-      alt="Portrait of Teoman Kaman (placeholder)"
-      widths={[200, 400]}
-      sizes="200px"
-      formats={['avif', 'webp']}
-      loading="eager"
-      fetchpriority="high"
-    />
   </section>
 
   <div class="container">
@@ -121,8 +107,6 @@ const profileLinks = [
 
 <style>
   .intro {
-    display: grid;
-    gap: var(--space-6);
     padding-block: var(--space-7);
   }
 
@@ -141,19 +125,6 @@ const profileLinks = [
     max-width: var(--measure);
   }
 
-  .intro :global(.portrait) {
-    order: -1;
-    width: 8rem;
-  }
-
-  .intro :global(.portrait-img) {
-    width: 100%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 1px solid var(--color-border);
-  }
-
   .profile-links {
     display: flex;
     flex-wrap: wrap;
@@ -169,16 +140,7 @@ const profileLinks = [
 
   @media (min-width: 48rem) {
     .intro {
-      grid-template-columns: 1fr auto;
-      align-items: start;
-      gap: var(--space-7);
       padding-block: var(--space-8) var(--space-7);
-    }
-
-    .intro :global(.portrait) {
-      order: 0;
-      width: 12.5rem;
-      margin-top: var(--space-2);
     }
   }
 </style>
