@@ -32,10 +32,9 @@ export const LINKS = {
 /** Header navigation. Paths are relative to the site root (base is added automatically). */
 export const NAV = [
   { label: 'Home', path: '' },
-  { label: 'Publications', path: 'publications/' },
+  { label: 'Research', path: 'research/' },
   { label: 'Projects', path: 'projects/' },
   { label: 'Coursework', path: 'coursework/' },
   { label: 'Photography', path: 'photography/' },
   { label: 'Blog', path: 'blog/' },
-  { label: 'CV', path: 'cv/' },
 ] as const;

@@ -4,6 +4,7 @@ import { Picture, getImage } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import PublicationItem from '../components/PublicationItem.astro';
+import ResearchItem from '../components/ResearchItem.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import PostList from '../components/PostList.astro';
 import { LINKS, SITE } from '../config';
@@ -22,6 +23,10 @@ const publications = (await getPublished('publications'))
   .sort((a, b) => b.data.year - a.data.year)
   .slice(0, 4);
 
+const ongoingResearch = (await getPublished('research'))
+  .filter((r) => r.data.featured)
+  .sort((a, b) => b.data.started.valueOf() - a.data.started.valueOf());
+
 const projects = (await getPublished('projects'))
   .filter((p) => p.data.featured)
   .sort(byDateDesc)
@@ -31,14 +36,13 @@ const posts = (await getPublished('blog')).sort(byDateDesc).slice(0, 3);
 
 const profileLinks = [
   { label: 'Email', href: LINKS.email && `mailto:${LINKS.email}`, icon: 'mail' },
-  { label: 'CV', href: url('cv/'), icon: 'cv' },
   { label: 'Google Scholar', href: LINKS.scholar, icon: 'scholar' },
   { label: 'GitHub', href: LINKS.github, icon: 'github' },
   { label: 'LinkedIn', href: LINKS.linkedin, icon: 'linkedin' },
 ] as const satisfies { label: string; href: string; icon: string }[];
 const visibleLinks = profileLinks.filter((link) => link.href);
 
-/** Degrees as listed on the CV (public/cv.pdf). */
+/** Degrees, honors and dates as on Teoman's CV. */
 const education = [
   {
     school: 'Northeastern University',
@@ -110,7 +114,6 @@ const personLd = {
           graduate teaching assistant for Reinforcement Learning at Northeastern, and previously
           TA'd Applied AI Programming.
         </p>
-        <p class="applying">I am applying to PhD programs for Fall 2027.</p>
       </div>
       <ul class="list-reset profile-links">
         {visibleLinks.map((link) => (
@@ -142,7 +145,6 @@ const personLd = {
     <section class="section" aria-labelledby="education">
       <div class="section-heading">
         <h2 id="education">Education</h2>
-        <a href={url('cv/')}>Full CV →</a>
       </div>
       <ul class="list-reset education">
         {education.map((item) => (
@@ -160,13 +162,18 @@ const personLd = {
       </ul>
     </section>
 
-    {publications.length > 0 && (
-      <section class="section" aria-labelledby="featured-publications">
+    {(ongoingResearch.length > 0 || publications.length > 0) && (
+      <section class="section" aria-labelledby="research">
         <div class="section-heading">
-          <h2 id="featured-publications">Selected publications</h2>
-          <a href={url('publications/')}>All publications →</a>
+          <h2 id="research">Research</h2>
+          <a href={url('research/')}>All research →</a>
         </div>
         <ul class="list-reset stack">
+          {ongoingResearch.map((item) => (
+            <li>
+              <ResearchItem item={item} />
+            </li>
+          ))}
           {publications.map((publication) => (
             <li>
               <PublicationItem publication={publication} showYear />
@@ -224,15 +231,6 @@ const personLd = {
 
   .bio {
     max-width: var(--measure);
-  }
-
-  .applying {
-    display: inline-block;
-    padding: var(--space-2) var(--space-4);
-    border-left: 3px solid var(--color-accent);
-    border-radius: 0 var(--radius) var(--radius) 0;
-    background: var(--color-accent-soft);
-    font-weight: 600;
   }
 
   .profile-links {
@@ -301,7 +299,8 @@ const personLd = {
 
   .stack {
     display: grid;
-    gap: var(--space-5);
+    gap: var(--space-6);
+    max-width: var(--measure);
   }
 
   @media (min-width: 48rem) {

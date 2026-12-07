@@ -46,6 +46,31 @@ const publications = defineCollection({
   }),
 });
 
+/** Ongoing research: work in progress that has no paper or preprint yet. */
+const research = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/research' }),
+  schema: z.object({
+    title: z.string(),
+    /** Who and where, e.g. "Joint project · CS 7150 Deep Learning, Northeastern". */
+    context: z.string(),
+    summary: z.string(),
+    /** When the project started; ongoing items are listed newest first. */
+    started: z.coerce.date(),
+    /** Short current status, e.g. "Paper draft in progress". */
+    status: z.string(),
+    tags,
+    links: z
+      .strictObject({
+        repo: href.optional(),
+        report: href.optional(),
+        paper: href.optional(),
+      })
+      .default({}),
+    featured: z.boolean().default(false),
+    draft,
+  }),
+});
+
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: ({ image }) =>
@@ -59,6 +84,7 @@ const projects = defineCollection({
           repo: href.optional(),
           demo: href.optional(),
           paper: href.optional(),
+          leaderboard: href.optional(),
         })
         .default({}),
       image: z
@@ -131,4 +157,4 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { publications, projects, coursework, photography, blog };
+export const collections = { publications, research, projects, coursework, photography, blog };

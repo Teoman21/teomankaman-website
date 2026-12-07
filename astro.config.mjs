@@ -34,7 +34,8 @@ export default defineConfig({
   // restores the classic, lossless HTML minification.
   compressHTML: true,
 
-  integrations: [sitemap()],
+  // /publications/ only redirects to /research/, so keep it out of the sitemap.
+  integrations: [sitemap({ filter: (page) => !page.endsWith('/publications/') })],
 
   markdown: {
     // The default Sätteri processor does not run remark/rehype plugins, so use

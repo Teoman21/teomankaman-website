@@ -45,7 +45,7 @@ npm run format:check  # verify formatting (no changes)
 
 ```text
 ├── astro.config.mjs        # site URL, base path, Markdown/math/syntax highlighting
-├── public/                 # copied as-is: cv.pdf, favicons
+├── public/                 # copied as-is: favicons
 ├── src/
 │   ├── config.ts           # ← your name, bio, profile links, navigation
 │   ├── content.config.ts   # content collection schemas (frontmatter validation)
@@ -68,7 +68,6 @@ npm run format:check  # verify formatting (no changes)
 | GitHub / Scholar / LinkedIn / email         | `src/config.ts` → `LINKS` (empty string hides a link)                           |
 | Home page bio paragraphs                    | `src/pages/index.astro`                                                         |
 | Social sharing image (Open Graph / Twitter) | replace `src/assets/og-default.jpg` (1200×630)                                  |
-| CV                                          | replace `public/cv.pdf`                                                         |
 | Favicon                                     | `public/favicon.svg`, `public/favicon-32x32.png`, `public/apple-touch-icon.png` |
 | Colors and fonts                            | `src/styles/global.css` (tokens at the top)                                     |
 
@@ -80,7 +79,7 @@ Links in frontmatter can be full URLs (`https://…`) or paths to files in `publ
 
 ### Publications
 
-`src/content/publications/<short-name>.md`. Shown on `/publications/` grouped by year (newest first). `featured: true` also lists it on the home page.
+`src/content/publications/<short-name>.md`. Shown on `/research/` under "Papers and preprints", grouped by year (newest first). `featured: true` also lists it on the home page. (`/publications/` redirects to `/research/`.)
 
 ```md
 ---
@@ -106,6 +105,27 @@ draft: false
 
 Your name is highlighted in the author list when it matches `SITE.authorName` in `src/config.ts` exactly.
 
+### Ongoing research
+
+`src/content/research/<short-name>.md`. Work in progress without a paper yet, shown at the top of `/research/` (newest first). `featured: true` also lists it on the home page. Move it to `publications/` once there is a preprint.
+
+```md
+---
+title: 'Project Title'
+context: Joint project · CS 7150 Deep Learning, Northeastern University
+summary: Two to four sentences on the question, the method and what you have found so far.
+started: 2026-11-01
+status: Paper draft in progress
+tags: [interpretability]
+links: # all optional
+  repo: https://github.com/you/repo
+  report: /reports/project.pdf
+  paper: https://arxiv.org/abs/XXXX.XXXXX
+featured: true
+draft: false
+---
+```
+
 ### Projects
 
 `src/content/projects/<short-name>.md`. Shown as cards on `/projects/` (newest first), filterable by tag.
@@ -120,6 +140,7 @@ links: # all optional
   repo: https://github.com/Teoman21/repo
   demo: https://example.com
   paper: https://arxiv.org/abs/XXXX.XXXXX
+  leaderboard: https://example.com/leaderboard
 image: # optional; alt text is required when an image is set
   src: ./images/project-title.jpg
   alt: Short description of the image

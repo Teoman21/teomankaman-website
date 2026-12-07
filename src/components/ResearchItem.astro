@@ -1,0 +1,89 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { resolveHref } from '../lib/url';
+import DraftBadge from './DraftBadge.astro';
+import FormattedDate from './FormattedDate.astro';
+
+interface Props {
+  item: CollectionEntry<'research'>;
+}
+
+const { item } = Astro.props;
+const { title, context, summary, started, status, tags, links, draft } = item.data;
+
+const LINK_LABELS = { paper: 'Paper', report: 'Report', repo: 'Code' } as const;
+const linkItems = (Object.keys(LINK_LABELS) as (keyof typeof LINK_LABELS)[]).flatMap((key) => {
+  const href = links[key];
+  return href ? [{ label: LINK_LABELS[key], href: resolveHref(href) }] : [];
+});
+---
+
+<article class="research">
+  <h3 class="title">{title}</h3>
+  <p class="context">{context}</p>
+  <p class="meta">
+    <span class="status">Ongoing</span>
+    <span>
+      {status} · since <FormattedDate date={started} precision="month" />
+    </span>
+    <DraftBadge draft={draft} />
+  </p>
+  <p class="summary">{summary}</p>
+  {tags.length > 0 && (
+    <ul class="tags" aria-label="Tags">
+      {tags.map((tag) => (
+        <li>{tag}</li>
+      ))}
+    </ul>
+  )}
+  {linkItems.length > 0 && (
+    <ul class="badges">
+      {linkItems.map(({ label, href }) => (
+        <li>
+          <a class="badge" href={href}>
+            {label}
+            <span class="sr-only">: {title}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+</article>
+
+<style>
+  .research {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .title {
+    font-size: 1.08rem;
+    margin: 0;
+  }
+
+  .context,
+  .meta,
+  .summary {
+    margin: 0;
+  }
+
+  .context {
+    font-size: 0.97rem;
+    font-style: italic;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2);
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+  }
+
+  .summary {
+    margin-top: var(--space-1);
+    font-size: 0.97rem;
+  }
+</style>
