@@ -47,10 +47,7 @@ const statusLabel = STATUS_LABELS[status];
     }
   </p>
   <p class="meta">
-    <span class="venue">
-      {venue}
-      {showYear && `, ${year}`}
-    </span>
+    <span class="venue">{showYear ? `${venue}, ${year}` : venue}</span>
     {statusLabel && <span class="status">{statusLabel}</span>}
     <DraftBadge draft={draft} />
   </p>

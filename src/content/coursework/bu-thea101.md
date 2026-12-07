@@ -1,4 +1,5 @@
 ---
+# Hidden on the live site (general-education course); remove `draft` to show it again.
 name: 'Introduction to Musical Theater'
 code: THEA 101
 institution: Binghamton University
@@ -9,4 +10,5 @@ description: >-
   Side Story. Creative projects included a director's vision for Hamilton, a
   sound and costume design concept, and an original short musical scene.
 tags: [theater, performing arts]
+draft: true
 ---

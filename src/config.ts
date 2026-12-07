@@ -25,8 +25,8 @@ export const SITE = {
 export const LINKS = {
   github: 'https://github.com/Teoman21',
   scholar: '',
-  linkedin: '',
-  email: '',
+  linkedin: 'https://www.linkedin.com/in/teoman-kaman/',
+  email: 'teomankaman@gmail.com',
 } as const;
 
 /** Header navigation. Paths are relative to the site root (base is added automatically). */

@@ -2,7 +2,7 @@
 title: 'When to Communicate: Belief Distributions and KL Divergence for Principled Gating in Multi-Agent RL'
 authors:
   - Teoman Kaman
-venue: arXiv preprint
+venue: 'arXiv:2608.14559'
 year: 2026
 status: preprint
 links:

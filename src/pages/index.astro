@@ -1,11 +1,21 @@
 ---
+import type { ImageMetadata } from 'astro';
+import { Picture, getImage } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
 import PublicationItem from '../components/PublicationItem.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import PostList from '../components/PostList.astro';
 import { LINKS, SITE } from '../config';
 import { byDateDesc, getPublished } from '../lib/content';
 import { url } from '../lib/url';
+// Optional portrait: put a square head-and-shoulders photo at
+// src/assets/profile.jpg (strip EXIF/GPS first). Without it the intro is text-only.
+const photoModules = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/profile.{jpg,jpeg,png,webp}',
+  { eager: true },
+);
+const profilePhoto = Object.values(photoModules)[0]?.default;
 
 const publications = (await getPublished('publications'))
   .filter((p) => p.data.featured)
@@ -20,16 +30,67 @@ const projects = (await getPublished('projects'))
 const posts = (await getPublished('blog')).sort(byDateDesc).slice(0, 3);
 
 const profileLinks = [
-  { label: 'GitHub', href: LINKS.github },
-  { label: 'Google Scholar', href: LINKS.scholar },
-  { label: 'LinkedIn', href: LINKS.linkedin },
-  { label: 'Email', href: LINKS.email && `mailto:${LINKS.email}` },
-  { label: 'CV', href: url('cv/') },
-].filter((link) => link.href);
+  { label: 'Email', href: LINKS.email && `mailto:${LINKS.email}`, icon: 'mail' },
+  { label: 'CV', href: url('cv/'), icon: 'cv' },
+  { label: 'Google Scholar', href: LINKS.scholar, icon: 'scholar' },
+  { label: 'GitHub', href: LINKS.github, icon: 'github' },
+  { label: 'LinkedIn', href: LINKS.linkedin, icon: 'linkedin' },
+] as const satisfies { label: string; href: string; icon: string }[];
+const visibleLinks = profileLinks.filter((link) => link.href);
+
+/** Degrees as listed on the CV (public/cv.pdf). */
+const education = [
+  {
+    school: 'Northeastern University',
+    degree: 'MSc in Artificial Intelligence',
+    detail: 'GPA 4.0/4.0',
+    date: 'Expected May 2027',
+  },
+  {
+    school: 'Binghamton University',
+    degree: 'BSc in Computer Science (AI track)',
+    detail: 'Summa Cum Laude',
+    date: 'May 2025',
+  },
+  {
+    school: 'Istanbul Technical University',
+    degree: 'BSc in Computer Science (dual-degree program)',
+    detail: 'High Honor List',
+    date: 'May 2025',
+  },
+];
+
+// Structured data so search engines can show a proper profile for the name.
+const photoForSearch =
+  profilePhoto && (await getImage({ src: profilePhoto, width: 480, format: 'jpg' }));
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.name,
+  url: new URL(url(), Astro.site).href,
+  image: photoForSearch ? new URL(photoForSearch.src, Astro.site).href : undefined,
+  email: LINKS.email ? `mailto:${LINKS.email}` : undefined,
+  jobTitle: 'MSc student in Artificial Intelligence',
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'Northeastern University' },
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: 'Binghamton University' },
+    { '@type': 'CollegeOrUniversity', name: 'Istanbul Technical University' },
+  ],
+  knowsAbout: [
+    'Deep learning',
+    'Mechanistic interpretability',
+    'Multi-agent reinforcement learning',
+  ],
+  sameAs: [LINKS.github, LINKS.linkedin, LINKS.scholar].filter(Boolean),
+};
 ---
 
 <BaseLayout>
-  <section class="container intro" aria-labelledby="intro-heading">
+  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(personLd)} />
+  <section
+    class:list={['container', 'intro', { 'has-photo': profilePhoto }]}
+    aria-labelledby="intro-heading"
+  >
     <div class="intro-text">
       <h1 id="intro-heading">{SITE.name}</h1>
       <p class="tagline">{SITE.tagline}</p>
@@ -49,18 +110,56 @@ const profileLinks = [
           graduate teaching assistant for Reinforcement Learning at Northeastern, and previously
           TA'd Applied AI Programming.
         </p>
+        <p class="applying">I am applying to PhD programs for Fall 2027.</p>
       </div>
       <ul class="list-reset profile-links">
-        {profileLinks.map((link) => (
+        {visibleLinks.map((link) => (
           <li>
-            <a href={link.href}>{link.label}</a>
+            <a href={link.href}>
+              <Icon name={link.icon} />
+              {link.label}
+            </a>
           </li>
         ))}
       </ul>
     </div>
+    {profilePhoto && (
+      <Picture
+        class="portrait-img"
+        pictureAttributes={{ class: 'portrait' }}
+        src={profilePhoto}
+        alt="Teoman Kaman"
+        widths={[240, 480]}
+        sizes="(min-width: 48rem) 240px, 128px"
+        formats={['avif', 'webp']}
+        loading="eager"
+        fetchpriority="high"
+      />
+    )}
   </section>
 
   <div class="container">
+    <section class="section" aria-labelledby="education">
+      <div class="section-heading">
+        <h2 id="education">Education</h2>
+        <a href={url('cv/')}>Full CV →</a>
+      </div>
+      <ul class="list-reset education">
+        {education.map((item) => (
+          <li>
+            <div>
+              <strong class="school">{item.school}</strong>
+              <span class="degree">
+                {item.degree}
+                <span class="muted"> · {item.detail}</span>
+              </span>
+            </div>
+            <span class="date">{item.date}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
     {publications.length > 0 && (
       <section class="section" aria-labelledby="featured-publications">
         <div class="section-heading">
@@ -107,6 +206,8 @@ const profileLinks = [
 
 <style>
   .intro {
+    display: grid;
+    gap: var(--space-5);
     padding-block: var(--space-7);
   }
 
@@ -125,12 +226,77 @@ const profileLinks = [
     max-width: var(--measure);
   }
 
+  .applying {
+    display: inline-block;
+    padding: var(--space-2) var(--space-4);
+    border-left: 3px solid var(--color-accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    background: var(--color-accent-soft);
+    font-weight: 600;
+  }
+
   .profile-links {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2) var(--space-5);
+    gap: var(--space-2);
+    margin-top: var(--space-5);
     font-family: var(--font-sans);
-    font-size: 0.95rem;
+    font-size: 0.9rem;
+  }
+
+  .profile-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    padding: 0.4em 0.85em;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 999px;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .profile-links a:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .intro :global(.portrait) {
+    order: -1;
+    width: 8rem;
+  }
+
+  .intro :global(.portrait-img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--color-border);
+  }
+
+  .education {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .education li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-4);
+  }
+
+  .school,
+  .degree {
+    display: block;
+  }
+
+  .date {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    white-space: nowrap;
   }
 
   .stack {
@@ -141,6 +307,18 @@ const profileLinks = [
   @media (min-width: 48rem) {
     .intro {
       padding-block: var(--space-8) var(--space-7);
+    }
+
+    .intro.has-photo {
+      grid-template-columns: 1fr auto;
+      align-items: start;
+      gap: var(--space-7);
+    }
+
+    .intro :global(.portrait) {
+      order: 0;
+      width: 15rem;
+      margin-top: var(--space-2);
     }
   }
 </style>
