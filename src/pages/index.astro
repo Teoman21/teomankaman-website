@@ -62,7 +62,7 @@ const education = [
 
 // Structured data so search engines can show a proper profile for the name.
 const photoForSearch =
-  profilePhoto && (await getImage({ src: profilePhoto, width: 480, format: 'jpg' }));
+  profilePhoto && (await getImage({ src: profilePhoto, width: 460, format: 'jpg' }));
 const personLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -129,7 +129,7 @@ const personLd = {
         pictureAttributes={{ class: 'portrait' }}
         src={profilePhoto}
         alt="Teoman Kaman"
-        widths={[240, 480]}
+        widths={[240, 460]}
         sizes="(min-width: 48rem) 240px, 128px"
         formats={['avif', 'webp']}
         loading="eager"
