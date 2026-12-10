@@ -9,5 +9,6 @@ tags: [marl, communication, pytorch]
 links:
   repo: https://github.com/Teoman21/IC3Net_Belief_KL
   paper: https://arxiv.org/abs/2608.14559
+  website: https://teoman21.github.io/IC3Net_Belief_KL/
 featured: false
 ---

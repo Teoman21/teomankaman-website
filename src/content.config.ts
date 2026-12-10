@@ -35,6 +35,7 @@ const publications = defineCollection({
       .strictObject({
         pdf: href.optional(),
         arxiv: href.optional(),
+        website: href.optional(),
         code: href.optional(),
         poster: href.optional(),
         slides: href.optional(),
@@ -84,6 +85,7 @@ const projects = defineCollection({
           repo: href.optional(),
           demo: href.optional(),
           paper: href.optional(),
+          website: href.optional(),
           leaderboard: href.optional(),
         })
         .default({}),

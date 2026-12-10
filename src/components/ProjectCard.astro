@@ -16,6 +16,7 @@ const LINK_LABELS = {
   repo: 'Code',
   demo: 'Demo',
   paper: 'Paper',
+  website: 'Website',
   leaderboard: 'Leaderboard',
 } as const;
 const linkItems = (Object.keys(LINK_LABELS) as (keyof typeof LINK_LABELS)[]).flatMap((key) => {
