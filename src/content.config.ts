@@ -65,6 +65,7 @@ const research = defineCollection({
         repo: href.optional(),
         report: href.optional(),
         paper: href.optional(),
+        website: href.optional(),
       })
       .default({}),
     featured: z.boolean().default(false),

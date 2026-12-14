@@ -11,7 +11,7 @@ interface Props {
 const { item } = Astro.props;
 const { title, context, summary, started, status, tags, links, draft } = item.data;
 
-const LINK_LABELS = { paper: 'Paper', report: 'Report', repo: 'Code' } as const;
+const LINK_LABELS = { paper: 'Paper', website: 'Website', report: 'Report', repo: 'Code' } as const;
 const linkItems = (Object.keys(LINK_LABELS) as (keyof typeof LINK_LABELS)[]).flatMap((key) => {
   const href = links[key];
   return href ? [{ label: LINK_LABELS[key], href: resolveHref(href) }] : [];
