@@ -1,6 +1,6 @@
 ---
 title: 'Can an Abliterated Agent Still Recognize Harm? Steering Agents with the Harm Signal That Survives Abliteration'
-context: Team project (3 students) · CS 6983 Agentic AI, Northeastern University
+context: Team project (3 students) · Northeastern University
 summary: >-
   Safety training teaches a language model to refuse harmful requests, but in
   open models this refusal can be removed without any new training. This trick
@@ -15,7 +15,7 @@ summary: >-
   (MechSuits), its harm detection worked, but its steering was no better than
   random directions. We also found that a weak agent can look safe just because
   it fails its tasks.
-started: 2026-10-01
+started: 2026-09-01
 status: Pilot done; main experiment in progress
 tags: [ai safety, activation steering, llm agents]
 links:

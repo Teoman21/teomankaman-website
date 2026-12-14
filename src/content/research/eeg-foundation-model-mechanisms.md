@@ -1,6 +1,6 @@
 ---
 title: 'Do EEG Transformers Have Circuits? Mechanistic Interpretability of CBraMod and LaBraM with a GPT-2 Reference'
-context: Joint project with a classmate · CS 7150 Deep Learning, Northeastern University
+context: Joint project (2 students) · Northeastern University
 summary: >-
   EEG foundation models are usually compared only by their accuracy. We ask
   whether two models with the same accuracy also work the same way inside. We
@@ -12,7 +12,7 @@ summary: >-
   In LaBraM, the attention heads matter much more, but as a group, not one by
   one. We use GPT-2 as a reference, because its circuit is already known. The
   main results also hold on 20 test subjects that we kept aside.
-started: 2026-11-01
+started: 2026-09-01
 status: Paper draft in progress
 tags: [mechanistic interpretability, eeg, transformers]
 links:
